@@ -1,0 +1,6 @@
+{
+  "binary_threshold": 0.5,
+  "disease_low_threshold": 0.3,
+  "disease_high_threshold": 0.7,
+  "confidence_threshold": 0.6
+}

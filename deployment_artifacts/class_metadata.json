@@ -1,0 +1,58 @@
+{
+  "disease_idx_to_name": {
+    "0": "COVID19",
+    "1": "Colorectal_Neoplasms",
+    "2": "Crohn's",
+    "3": "Diabetes",
+    "4": "IBS",
+    "5": "KidneyFailure",
+    "6": "Parkinsons",
+    "7": "Ulcerative_Colitis",
+    "8": "cysticfibrosis",
+    "9": "nafld"
+  },
+  "disease_label_mapping": {
+    "0": 0,
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "5": 4,
+    "6": 5,
+    "7": 6,
+    "8": 7,
+    "9": 8,
+    "10": 9
+  },
+  "multiclass_names_stage2": [
+    "COVID19",
+    "Colorectal_Neoplasms",
+    "Crohn's",
+    "Diabetes",
+    "IBS",
+    "KidneyFailure",
+    "Parkinsons",
+    "Ulcerative_Colitis",
+    "cysticfibrosis",
+    "nafld"
+  ],
+  "binary_class_names": [
+    "Healthy",
+    "Diseased"
+  ],
+  "healthy_idx": 4,
+  "all_classes": [
+    "COVID19",
+    "Colorectal_Neoplasms",
+    "Crohn's",
+    "Diabetes",
+    "Healthy",
+    "IBS",
+    "KidneyFailure",
+    "Parkinsons",
+    "Ulcerative_Colitis",
+    "cysticfibrosis",
+    "nafld"
+  ],
+  "num_diseases": 10,
+  "num_total_classes": 11
+}

@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gut Microbiome Disease Classifier</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .models-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(600px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .model-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .model-title {
+            font-size: 1.8em;
+            color: #667eea;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .upload-area {
+            border: 3px dashed #667eea;
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 20px;
+        }
+
+        .upload-area:hover {
+            background: #f0f4ff;
+            border-color: #764ba2;
+        }
+
+        .upload-area.dragover {
+            background: #e6eeff;
+            border-color: #764ba2;
+        }
+
+        .upload-icon {
+            font-size: 4em;
+            margin-bottom: 15px;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .results {
+            margin-top: 30px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .results.show {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-section {
+            margin-bottom: 20px;
+        }
+
+        .result-title {
+            font-size: 1.3em;
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            margin: 5px 0;
+            background: white;
+            border-radius: 5px;
+            border-left: 4px solid #667eea;
+        }
+
+        .result-label {
+            font-weight: 600;
+            color: #555;
+        }
+
+        .result-value {
+            color: #333;
+            font-weight: bold;
+        }
+
+        .prediction-box {
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-size: 1.3em;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .prediction-healthy {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #28a745;
+        }
+
+        .prediction-diseased {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #dc3545;
+        }
+
+        .probability-bar {
+            width: 100%;
+            height: 30px;
+            background: #e9ecef;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .probability-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            border-left: 4px solid #dc3545;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .image-preview {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: 10px;
+            margin: 15px auto;
+            display: block;
+        }
+
+        .info-box {
+            background: #e7f3ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #2196F3;
+        }
+
+        .info-box h3 {
+            color: #1976D2;
+            margin-bottom: 10px;
+        }
+
+        .info-box ul {
+            margin-left: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧬 Gut Microbiome Disease Classifier</h1>
+
+        <div class="models-grid">
+            <!-- Text Model (Microbiome) -->
+            <div class="model-card">
+                <div class="model-title">📊 Microbiome Analysis</div>
+
+                <div class="info-box">
+                    <h3>What it does:</h3>
+                    <ul>
+                        <li>Stage 1: Identifies if sample is Healthy or Diseased</li>
+                        <li>Stage 2: If diseased, classifies into 10 disease types</li>
+                        <li>Diseases: COVID-19, Colorectal Neoplasms, Crohn's, Diabetes, IBS, Kidney Failure, Parkinson's, Ulcerative Colitis, Cystic Fibrosis, NAFLD</li>
+                    </ul>
+                </div>
+
+                <div class="upload-area" id="textUploadArea">
+                    <div class="upload-icon">📄</div>
+                    <p>Click to upload or drag & drop CSV file</p>
+                    <p style="color: #666; font-size: 0.9em; margin-top: 10px;">Expected: 2378 taxon features</p>
+                    <input type="file" id="textFile" accept=".csv">
+                </div>
+
+                <button id="textPredict" disabled>Analyze Microbiome</button>
+
+                <div class="results" id="textResults"></div>
+            </div>
+
+            <!-- Image Model (GI Disease) -->
+            <div class="model-card">
+                <div class="model-title">🔬 GI Disease Image Analysis</div>
+
+                <div class="info-box">
+                    <h3>What it does:</h3>
+                    <ul>
+                        <li>Binary: Identifies if image shows Normal or Diseased tissue</li>
+                        <li>Disease: Classifies into 3 GI diseases</li>
+                        <li>Diseases: Esophagitis, Polyps, Ulcerative Colitis</li>
+                        <li>Uses multi-preprocessing ensemble for better accuracy</li>
+                    </ul>
+                </div>
+
+                <div class="upload-area" id="imageUploadArea">
+                    <div class="upload-icon">🖼️</div>
+                    <p>Click to upload or drag & drop image</p>
+                    <p style="color: #666; font-size: 0.9em; margin-top: 10px;">Supported: JPG, PNG</p>
+                    <input type="file" id="imageFile" accept="image/*">
+                </div>
+
+                <img id="imagePreview" class="image-preview" style="display: none;">
+
+                <button id="imagePredict" disabled>Analyze Image</button>
+
+                <div class="results" id="imageResults"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:8000';
+
+        // ============================================================================
+        // Text Model (Microbiome)
+        // ============================================================================
+
+        const textUploadArea = document.getElementById('textUploadArea');
+        const textFile = document.getElementById('textFile');
+        const textPredict = document.getElementById('textPredict');
+        const textResults = document.getElementById('textResults');
+
+        textUploadArea.addEventListener('click', () => textFile.click());
+        textUploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            textUploadArea.classList.add('dragover');
+        });
+        textUploadArea.addEventListener('dragleave', () => {
+            textUploadArea.classList.remove('dragover');
+        });
+        textUploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            textUploadArea.classList.remove('dragover');
+            textFile.files = e.dataTransfer.files;
+            handleTextFileSelect();
+        });
+
+        textFile.addEventListener('change', handleTextFileSelect);
+
+        function handleTextFileSelect() {
+            if (textFile.files.length > 0) {
+                textPredict.disabled = false;
+                textUploadArea.innerHTML = `
+                    <div class="upload-icon">✅</div>
+                    <p>File selected: ${textFile.files[0].name}</p>
+                    <p style="color: #666; font-size: 0.9em;">Click to change file</p>
+                `;
+            }
+        }
+
+        textPredict.addEventListener('click', async () => {
+            textPredict.disabled = true;
+            textResults.innerHTML = '<div class="loading"><div class="spinner"></div><p>Analyzing microbiome data...</p></div>';
+            textResults.classList.add('show');
+
+            try {
+                const formData = new FormData();
+                formData.append('file', textFile.files[0]);
+
+                const response = await fetch(`${API_URL}/predict/microbiome`, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const result = await response.json();
+                displayTextResults(result);
+            } catch (error) {
+                textResults.innerHTML = `<div class="error">Error: ${error.message}</div>`;
+            } finally {
+                textPredict.disabled = false;
+            }
+        });
+
+        function displayTextResults(result) {
+            let html = '<h2 style="margin-bottom: 20px;">Analysis Results</h2>';
+
+            // Recommendation banner
+            if (result.recommendation) {
+                const isUncertain = result.stage1.uncertainty_flag;
+                const bannerClass = isUncertain ? 'prediction-diseased' : 'prediction-healthy';
+                html += `
+                    <div class="prediction-box ${bannerClass}" style="margin-bottom: 20px;">
+                        <strong>Recommendation:</strong><br>
+                        ${result.recommendation}
+                    </div>
+                `;
+            }
+
+            // Stage 1: Binary classification
+            const stage1 = result.stage1;
+            let predictionClass;
+            if (stage1.prediction === 'Healthy') {
+                predictionClass = 'prediction-healthy';
+            } else if (stage1.prediction === 'Uncertain') {
+                predictionClass = 'prediction-diseased';
+            } else {
+                predictionClass = 'prediction-diseased';
+            }
+
+            html += `
+                <div class="result-section">
+                    <div class="result-title">Stage 1: Health Status</div>
+                    <div class="prediction-box ${predictionClass}">
+                        ${stage1.prediction}
+                        ${stage1.uncertainty_flag ? ' ⚠️ BORDERLINE' : ''}
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Confidence Level:</span>
+                        <span class="result-value">${stage1.confidence_level}</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Healthy Probability:</span>
+                        <span class="result-value">${(stage1.healthy_prob * 100).toFixed(2)}%</span>
+                    </div>
+                    <div class="probability-bar">
+                        <div class="probability-fill" style="width: ${stage1.healthy_prob * 100}%">
+                            ${(stage1.healthy_prob * 100).toFixed(1)}%
+                        </div>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Diseased Probability:</span>
+                        <span class="result-value">${(stage1.diseased_prob * 100).toFixed(2)}%</span>
+                    </div>
+                    <div class="probability-bar">
+                        <div class="probability-fill" style="width: ${stage1.diseased_prob * 100}%">
+                            ${(stage1.diseased_prob * 100).toFixed(1)}%
+                        </div>
+                    </div>
+                    ${stage1.uncertainty_flag ? `
+                        <div style="background: #fff3cd; padding: 10px; border-radius: 5px; margin-top: 10px; border-left: 4px solid #ffc107;">
+                            <strong>⚠️ Uncertainty Warning:</strong><br>
+                            This sample falls in the borderline range (${(stage1.thresholds.low * 100).toFixed(0)}%-${(stage1.thresholds.high * 100).toFixed(0)}%).
+                            Consider retesting or manual review for accurate classification.
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+
+            // Risk Scores for All Diseases
+            if (result.risk_scores) {
+                html += `
+                    <div class="result-section">
+                        <div class="result-title">Complete Risk Profile</div>
+                        <p style="color: #666; margin-bottom: 15px;">
+                            Probability scores for all possible classifications:
+                        </p>
+                `;
+
+                // Sort risk scores
+                const sortedRisks = Object.entries(result.risk_scores)
+                    .sort((a, b) => b[1] - a[1]);
+
+                sortedRisks.forEach(([condition, prob]) => {
+                    const isTop = prob === Math.max(...Object.values(result.risk_scores));
+                    html += `
+                        <div class="result-item" style="${isTop ? 'background: #e6f3ff; font-weight: bold;' : ''}">
+                            <span class="result-label">${condition}${isTop ? ' ⭐' : ''}:</span>
+                            <span class="result-value">${(prob * 100).toFixed(2)}%</span>
+                        </div>
+                        <div class="probability-bar">
+                            <div class="probability-fill" style="width: ${prob * 100}%">
+                                ${(prob * 100).toFixed(1)}%
+                            </div>
+                        </div>
+                    `;
+                });
+
+                html += '</div>';
+            }
+
+            // Stage 2: Disease classification details
+            if (result.stage2 && result.stage2.disease) {
+                const stage2 = result.stage2;
+                html += `
+                    <div class="result-section">
+                        <div class="result-title">Stage 2: Disease Classification</div>
+                        <div class="prediction-box prediction-diseased">
+                            ${stage2.disease}
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Disease Confidence:</span>
+                            <span class="result-value">${(stage2.confidence * 100).toFixed(2)}%</span>
+                        </div>
+                    </div>
+                `;
+            } else if (result.stage2 && result.stage2.potential_disease) {
+                html += `
+                    <div class="result-section">
+                        <div class="result-title">Stage 2: Potential Disease (If Diseased)</div>
+                        <p style="color: #666; font-style: italic;">
+                            ${result.stage2.note}
+                        </p>
+                        <div class="result-item">
+                            <span class="result-label">Most likely disease if diseased:</span>
+                            <span class="result-value">${result.stage2.potential_disease}</span>
+                        </div>
+                    </div>
+                `;
+            }
+
+            textResults.innerHTML = html;
+        }
+
+        // ============================================================================
+        // Image Model (GI Disease)
+        // ============================================================================
+
+        const imageUploadArea = document.getElementById('imageUploadArea');
+        const imageFile = document.getElementById('imageFile');
+        const imagePredict = document.getElementById('imagePredict');
+        const imageResults = document.getElementById('imageResults');
+        const imagePreview = document.getElementById('imagePreview');
+
+        imageUploadArea.addEventListener('click', () => imageFile.click());
+        imageUploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            imageUploadArea.classList.add('dragover');
+        });
+        imageUploadArea.addEventListener('dragleave', () => {
+            imageUploadArea.classList.remove('dragover');
+        });
+        imageUploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            imageUploadArea.classList.remove('dragover');
+            imageFile.files = e.dataTransfer.files;
+            handleImageFileSelect();
+        });
+
+        imageFile.addEventListener('change', handleImageFileSelect);
+
+        function handleImageFileSelect() {
+            if (imageFile.files.length > 0) {
+                imagePredict.disabled = false;
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    imagePreview.src = e.target.result;
+                    imagePreview.style.display = 'block';
+                };
+                reader.readAsDataURL(imageFile.files[0]);
+                imageUploadArea.innerHTML = `
+                    <div class="upload-icon">✅</div>
+                    <p>Image selected: ${imageFile.files[0].name}</p>
+                    <p style="color: #666; font-size: 0.9em;">Click to change image</p>
+                `;
+            }
+        }
+
+        imagePredict.addEventListener('click', async () => {
+            imagePredict.disabled = true;
+            imageResults.innerHTML = '<div class="loading"><div class="spinner"></div><p>Analyzing medical image...</p></div>';
+            imageResults.classList.add('show');
+
+            try {
+                const formData = new FormData();
+                formData.append('file', imageFile.files[0]);
+
+                const response = await fetch(`${API_URL}/predict/gi-image`, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const result = await response.json();
+                displayImageResults(result);
+            } catch (error) {
+                imageResults.innerHTML = `<div class="error">Error: ${error.message}</div>`;
+            } finally {
+                imagePredict.disabled = false;
+            }
+        });
+
+        function displayImageResults(result) {
+            let html = '<h2 style="margin-bottom: 20px;">Analysis Results</h2>';
+
+            // Binary classification
+            const binary = result.binary;
+            const predictionClass = binary.prediction === 'Normal' ? 'prediction-healthy' : 'prediction-diseased';
+
+            html += `
+                <div class="result-section">
+                    <div class="result-title">Binary Classification</div>
+                    <div class="prediction-box ${predictionClass}">
+                        ${binary.prediction}
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Normal Probability:</span>
+                        <span class="result-value">${(binary.normal_prob * 100).toFixed(2)}%</span>
+                    </div>
+                    <div class="probability-bar">
+                        <div class="probability-fill" style="width: ${binary.normal_prob * 100}%">
+                            ${(binary.normal_prob * 100).toFixed(1)}%
+                        </div>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Diseased Probability:</span>
+                        <span class="result-value">${(binary.diseased_prob * 100).toFixed(2)}%</span>
+                    </div>
+                    <div class="probability-bar">
+                        <div class="probability-fill" style="width: ${binary.diseased_prob * 100}%">
+                            ${(binary.diseased_prob * 100).toFixed(1)}%
+                        </div>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Confidence:</span>
+                        <span class="result-value">${(binary.confidence * 100).toFixed(2)}%</span>
+                    </div>
+                </div>
+            `;
+
+            // Disease classification (if diseased)
+            if (result.disease) {
+                const disease = result.disease;
+                html += `
+                    <div class="result-section">
+                        <div class="result-title">Disease Classification</div>
+                        <div class="prediction-box prediction-diseased">
+                            ${disease.predicted_disease.toUpperCase()}
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Confidence:</span>
+                            <span class="result-value">${(disease.confidence * 100).toFixed(2)}%</span>
+                        </div>
+                        <h4 style="margin: 15px 0;">All Disease Probabilities:</h4>
+                `;
+
+                // Sort probabilities
+                const sortedProbs = Object.entries(disease.probabilities)
+                    .sort((a, b) => b[1] - a[1]);
+
+                sortedProbs.forEach(([diseaseName, prob]) => {
+                    html += `
+                        <div class="result-item">
+                            <span class="result-label">${diseaseName.toUpperCase()}:</span>
+                            <span class="result-value">${(prob * 100).toFixed(2)}%</span>
+                        </div>
+                        <div class="probability-bar">
+                            <div class="probability-fill" style="width: ${prob * 100}%">
+                                ${(prob * 100).toFixed(1)}%
+                            </div>
+                        </div>
+                    `;
+                });
+
+                html += `
+                    <div style="margin-top: 20px; padding: 15px; background: #fff3cd; border-radius: 8px; border-left: 4px solid #ffc107;">
+                        <strong>Note:</strong> This model uses multi-preprocessing ensemble:
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>Each image is processed with 3 different enhancement methods</li>
+                            <li>Predictions are matched with corresponding preprocessing</li>
+                            <li>Best match determines the final classification</li>
+                        </ul>
+                    </div>
+                </div>`;
+            }
+
+            imageResults.innerHTML = html;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+{
+  "version": "1.0.0",
+  "created_date": "2025-11-16 20:21:02.610657",
+  "artifacts": {
+    "models": [
+      "model_stage1_binary.pth",
+      "model_stage2_multiclass.pth"
+    ],
+    "preprocessors": [
+      "scaler.pkl",
+      "feature_selector.pkl",
+      "label_encoder.pkl"
+    ],
+    "metadata": [
+      "class_metadata.json",
+      "model_config.json",
+      "feature_info.json",
+      "thresholds.json"
+    ]
+  },
+  "model_info": {
+    "framework": "PyTorch",
+    "pytorch_version": "2.8.0+cu126",
+    "architecture": "Two-stage hierarchical classifier",
+    "stage1": "Binary (Healthy vs Diseased)",
+    "stage2": "Multi-class (10 diseases)"
+  },
+  "input_requirements": {
+    "format": "CSV with microbiome features",
+    "num_features_expected": 2378,
+    "feature_names_required": true,
+    "preprocessing_required": true
+  },
+  "output_format": {
+    "stage1": {
+      "healthy_prob": "float",
+      "diseased_prob": "float",
+      "prediction": "string",
+      "confidence": "float"
+    },
+    "stage2": {
+      "disease_probabilities": "dict[string, float]",
+      "top_disease": "string",
+      "confidence": "float"
+    }
+  }
+}

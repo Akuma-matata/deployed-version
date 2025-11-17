@@ -1,0 +1,24 @@
+{
+  "stage1": {
+    "input_dim": 500,
+    "num_classes": 2,
+    "hidden_dims": [
+      1024,
+      512,
+      256
+    ],
+    "dropout": 0.3,
+    "use_batch_norm": true
+  },
+  "stage2": {
+    "input_dim": 500,
+    "num_classes": 10,
+    "hidden_dims": [
+      1024,
+      512,
+      256
+    ],
+    "dropout": 0.3,
+    "use_batch_norm": true
+  }
+}

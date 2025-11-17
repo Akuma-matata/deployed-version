@@ -1,0 +1,203 @@
+run id,ncbi_taxon_id,relative_abundance,taxon_rank_level,scientific_name
+DRR354917,-1,11.49463,species,unclassified
+DRR354917,545,0.00039,species,Citrobacter koseri
+DRR354917,546,0.00456,species,Citrobacter freundii
+DRR354917,562,0.00217,species,Escherichia coli
+DRR354917,636,0.00487,species,Edwardsiella tarda
+DRR354917,729,0.01182,species,Haemophilus parainfluenzae
+DRR354917,818,1.20085,species,Bacteroides thetaiotaomicron
+DRR354917,820,1.92282,species,Bacteroides uniformis
+DRR354917,821,3.65823,species,Phocaeicola vulgatus
+DRR354917,823,0.60021,species,Parabacteroides distasonis
+DRR354917,851,0.00445,species,Fusobacterium nucleatum
+DRR354917,853,5.93989,species,Faecalibacterium prausnitzii
+DRR354917,860,0.0001,species,Fusobacterium periodonticum
+DRR354917,905,0.41626,species,Acidaminococcus fermentans
+DRR354917,1302,0.16639,species,Streptococcus gordonii
+DRR354917,1303,0.02923,species,Streptococcus oralis
+DRR354917,1304,4.20918,species,Streptococcus salivarius
+DRR354917,1305,0.0211,species,Streptococcus sanguinis
+DRR354917,1318,0.304,species,Streptococcus parasanguinis
+DRR354917,1328,0.4136,species,Streptococcus anginosus
+DRR354917,1338,0.00962,species,Streptococcus intermedius
+DRR354917,1343,0.07554,species,Streptococcus vestibularis
+DRR354917,1379,0.00091,species,Gemella haemolysans
+DRR354917,1383,0.0003,species,Lancefieldella rimae
+DRR354917,1502,0.02083,species,Clostridium perfringens
+DRR354917,1512,0.04266,species,[Clostridium] symbiosum
+DRR354917,1522,0.05612,species,[Clostridium] innocuum
+DRR354917,1531,0.00966,species,Enterocloster clostridioformis
+DRR354917,1535,0.00208,species,[Clostridium] leptum
+DRR354917,1547,9e-05,species,Thomasclavelia ramosa
+DRR354917,1655,0.00556,species,Actinomyces naeslundii
+DRR354917,1660,0.05492,species,Schaalia odontolytica
+DRR354917,1680,0.37255,species,Bifidobacterium adolescentis
+DRR354917,1689,0.0274,species,Bifidobacterium dentium
+DRR354917,28026,0.1497,species,Bifidobacterium pseudocatenulatum
+DRR354917,28037,1.06052,species,Streptococcus mitis
+DRR354917,28052,0.46042,species,Lachnospira pectinoschiza
+DRR354917,28111,2.27809,species,Bacteroides eggerthii
+DRR354917,28116,1.32013,species,Bacteroides ovatus
+DRR354917,28117,0.00913,species,Alistipes putredinis
+DRR354917,28118,0.23241,species,Odoribacter splanchnicus
+DRR354917,29347,0.3283,species,[Clostridium] scindens
+DRR354917,29348,0.00431,species,Thomasclavelia spiroformis
+DRR354917,29391,0.00944,species,Gemella morbillorum
+DRR354917,29466,0.05819,species,Veillonella parvula
+DRR354917,33033,0.00627,species,Parvimonas micra
+DRR354917,33035,0.0507,species,Blautia producta
+DRR354917,33038,0.1084,species,Mediterraneibacter gnavus
+DRR354917,33039,1.6081,species,[Ruminococcus] torques
+DRR354917,35517,0.01317,species,[Eubacterium] brachy
+DRR354917,35518,0.00586,species,[Eubacterium] nodatum
+DRR354917,35519,0.01566,species,Mogibacterium timidum
+DRR354917,35833,0.57415,species,Bilophila wadsworthia
+DRR354917,39482,0.00791,species,Faecalicatena contorta
+DRR354917,39485,0.09097,species,Lachnospira eligens
+DRR354917,39486,0.92247,species,Dorea formicigenerans
+DRR354917,39488,0.04354,species,Anaerobutyricum hallii
+DRR354917,39490,0.40742,species,Eubacterium ramulus
+DRR354917,39491,4.18143,species,Agathobacter rectalis
+DRR354917,39496,0.28364,species,Eubacterium ventriosum
+DRR354917,40518,7.42717,species,Ruminococcus bromii
+DRR354917,40520,0.64203,species,Blautia obeum
+DRR354917,43675,0.27535,species,Rothia mucilaginosa
+DRR354917,45634,0.07352,species,Streptococcus cristatus
+DRR354917,46124,0.00142,species,Granulicatella adiacens
+DRR354917,46228,3.23023,species,[Ruminococcus] lactaris
+DRR354917,46503,0.44171,species,Parabacteroides merdae
+DRR354917,51123,0.00167,species,[Eubacterium] saphenum
+DRR354917,52773,0.00493,species,Schaalia meyeri
+DRR354917,53443,0.14902,species,Blautia hydrogenotrophica
+DRR354917,54291,0.05597,species,Raoultella ornithinolytica
+DRR354917,55565,0.00054,species,Actinomyces graevenitzii
+DRR354917,61592,0.00248,species,Corynebacterium durum
+DRR354917,68892,0.00109,species,Streptococcus infantis
+DRR354917,76860,0.05425,species,Streptococcus constellatus
+DRR354917,84026,0.0066,species,[Clostridium] methylpentosum
+DRR354917,84112,0.29625,species,Eggerthella lenta
+DRR354917,84135,0.1407,species,Gemella sanguinis
+DRR354917,86332,0.00125,species,Mogibacterium pumilum
+DRR354917,102148,0.00683,species,Solobacterium moorei
+DRR354917,105843,0.22216,species,Anaerobutyricum soehngenii
+DRR354917,113107,0.3926,species,Streptococcus australis
+DRR354917,114527,0.0129,species,Mogibacterium diversum
+DRR354917,143393,0.00237,species,[Eubacterium] sulci
+DRR354917,150055,0.27583,species,Streptococcus lutetiensis
+DRR354917,154046,0.02527,species,Hungatella hathewayi
+DRR354917,160404,0.14511,species,Anaerotignum lactatifermentans
+DRR354917,166486,1.12526,species,Roseburia intestinalis
+DRR354917,169435,0.00747,species,Anaerotruncus colihominis
+DRR354917,172042,0.0145,species,Rothia aeria
+DRR354917,181487,0.0043,species,Schaalia cardiffensis
+DRR354917,204516,5.01359,species,Phocaeicola massiliensis
+DRR354917,208224,0.00099,species,Enterobacter kobei
+DRR354917,208479,0.16393,species,Enterocloster bolteae
+DRR354917,209880,0.00056,species,Allisonella histaminiformans
+DRR354917,214853,0.00276,species,Anaerofustis stercorihominis
+DRR354917,214856,0.03157,species,Alistipes finegoldii
+DRR354917,216816,0.15948,species,Bifidobacterium longum
+DRR354917,237576,0.00056,species,Oribacterium sinus
+DRR354917,239935,0.46302,species,Akkermansia muciniphila
+DRR354917,242230,0.00374,species,Eggerthella sinensis
+DRR354917,246787,0.07627,species,Bacteroides cellulosilyticus
+DRR354917,270498,0.00649,species,Christensenella hongkongensis
+DRR354917,272548,0.00272,species,Actinomyces dentalis
+DRR354917,291644,0.12166,species,Bacteroides salyersiae
+DRR354917,291645,0.19195,species,Bacteroides nordii
+DRR354917,292800,0.20715,species,Flavonifractor plautii
+DRR354917,301301,0.1682,species,Roseburia hominis
+DRR354917,301302,4.32484,species,Roseburia faecis
+DRR354917,310297,1.07268,species,Phocaeicola plebeius
+DRR354917,328813,0.11651,species,Alistipes onderdonkii
+DRR354917,328814,0.05221,species,Alistipes shahii
+DRR354917,333367,0.01853,species,Enterocloster asparagiformis
+DRR354917,338188,1.36034,species,Bacteroides finegoldii
+DRR354917,341220,0.0079,species,Lactonifactor longoviformis
+DRR354917,341694,0.00245,species,Peptostreptococcus stomatis
+DRR354917,342942,0.11313,species,Mediterraneibacter glycyrrhizinilyticus
+DRR354917,351091,0.10204,species,Oscillibacter valericigenes
+DRR354917,357276,0.25434,species,Phocaeicola dorei
+DRR354917,358742,0.04819,species,Enterocloster aldenensis
+DRR354917,358743,0.02925,species,Enterocloster citroniae
+DRR354917,360807,0.65587,species,Roseburia inulinivorans
+DRR354917,371601,0.77782,species,Bacteroides xylanisolvens
+DRR354917,418240,2.5118,species,Blautia wexlerae
+DRR354917,423477,0.09632,species,Veillonella rogosae
+DRR354917,474960,0.00488,species,Hydrogenoanaerobacterium saccharovorans
+DRR354917,487175,0.61192,species,Parasutterella excrementihominis
+DRR354917,536633,0.03954,species,Blautia glucerasea
+DRR354917,544580,0.00104,species,Actinomyces oris
+DRR354917,544645,0.09844,species,Butyricimonas virosa
+DRR354917,626932,0.01642,species,Alistipes indistinctus
+DRR354917,626940,0.81867,species,Phascolarctobacterium succinatutens
+DRR354917,649756,0.20127,species,Anaerostipes hadrus
+DRR354917,671231,0.00031,species,TM7 phylum sp. oral taxon 348
+DRR354917,673271,0.00169,species,Catenibacillus scindens
+DRR354917,712411,0.00096,species,Olsenella sp. oral taxon 807
+DRR354917,713054,0.01245,species,TM7 phylum sp. oral taxon 352
+DRR354917,745368,3.84581,species,Gemmiger formicilis
+DRR354917,871665,1.53308,species,Blautia faecis
+DRR354917,936548,0.0418,species,Actinomyces sp. ICM47
+DRR354917,999425,0.00371,species,Streptococcus sp. F0442
+DRR354917,1110546,0.01679,species,Veillonella tobetsuensis
+DRR354917,1150298,1.98518,species,Fusicatenibacter saccharivorans
+DRR354917,1160721,0.65482,species,Ruminococcus bicirculans (ex Wegman et al. 2014)
+DRR354917,1234680,0.59267,species,Streptococcus rubneri
+DRR354917,1273103,0.06083,species,Megasphaera sp. NM10
+DRR354917,1335613,0.00609,species,Gordonibacter urolithinfaciens
+DRR354917,1432052,0.01893,species,Eisenbergiella tayi
+DRR354917,1472416,0.07392,species,Butyricimonas faecihominis
+DRR354917,1472417,0.00524,species,Butyricimonas paravirosa
+DRR354917,1501329,0.00302,species,Oribacterium parvum
+DRR354917,1550024,0.18441,species,Ruthenibacterium lactatiformans
+DRR354917,1628085,0.32243,species,Agathobaculum butyriciproducens
+DRR354917,1653434,0.04473,species,Sellimonas intestinalis
+DRR354917,1673717,0.00239,species,Anaeromassilibacillus senegalensis
+DRR354917,1697794,0.04424,species,Clostridia bacterium UC5.1-1D1
+DRR354917,1715004,0.2403,species,Clostridiales bacterium KLE1615
+DRR354917,1720194,0.12769,species,Clostridium sp. AT4
+DRR354917,1720313,0.01545,species,Bittarella massiliensis (ex Durand et al. 2017)
+DRR354917,1737424,3.28921,species,Blautia massiliensis (ex Durand et al. 2017)
+DRR354917,1776391,0.00194,species,Romboutsia timonensis
+DRR354917,1776392,0.00586,species,Massilimicrobiota timonensis
+DRR354917,1796615,0.01243,species,Blautia caecimuris
+DRR354917,1816676,0.01458,species,Alistipes provencensis
+DRR354917,1841867,0.0156,species,Merdimmobilis hominis
+DRR354917,1852375,0.00651,species,Acidaminococcus massiliensis
+DRR354917,1870988,0.26249,species,Pseudoflavonifractor phocaeensis
+DRR354917,1871020,5e-05,species,Clostridium sp. Marseille-P3244
+DRR354917,1871035,0.01035,species,Negativibacillus massiliensis
+DRR354917,1898204,0.34182,species,Clostridiaceae bacterium
+DRR354917,1898207,0.00372,species,Clostridiales bacterium
+DRR354917,1912855,0.07511,species,Faecalimonas umbilicata
+DRR354917,1965560,0.00036,species,Lachnoclostridium sp. An138
+DRR354917,1982626,0.95012,species,Faecalibacillus intestinalis
+DRR354917,2049045,0.44889,species,Eubacteriaceae bacterium
+DRR354917,2093857,0.07219,species,Dysosmobacter welbionis
+DRR354917,2108523,0.00933,species,Lawsonibacter asaccharolyticus
+DRR354917,2126740,1.1353,species,Clostridium fessum
+DRR354917,2259133,0.00635,species,Mesosutterella multiformis
+DRR354917,2292041,0.10178,species,Dorea sp. AF36-15AT
+DRR354917,2292182,0.046,species,Clostridiaceae bacterium AF18-31LB
+DRR354917,2292190,0.04365,species,Alistipes sp. AF17-16
+DRR354917,2292245,0.27222,species,Ruminococcus sp. AF13-28
+DRR354917,2292304,0.20196,species,Clostridium sp. AM33-3
+DRR354917,2293024,0.91299,species,Clostridium sp. AM22-11AC
+DRR354917,2293107,0.1456,species,Eubacterium sp. AF34-35BH
+DRR354917,2358141,0.00343,species,Anaerotignum faecicola
+DRR354917,2364792,0.00017,species,Intestinibacillus sp. Marseille-P6563
+DRR354917,2585118,0.06652,species,Alistipes communis
+DRR354917,2763644,0.02031,species,Zhenpiania hominis
+DRR354917,2763645,0.03419,species,Lentihominibacter hominis
+DRR354917,2763654,0.00081,species,Luoshenia tenuis
+DRR354917,2763656,0.01036,species,Guopingia tenuis
+DRR354917,2763663,0.89972,species,Enterocloster hominis (ex Liu et al. 2021)
+DRR354917,2763667,0.02272,species,Wansuia hejianensis
+DRR354917,2763670,0.05468,species,Wujia chipingensis
+DRR354917,2764322,0.00199,species,Hydrogeniiclostridium mannosilyticum
+DRR354917,2764712,0.09846,species,Lentihominibacter faecis
+DRR354917,2779352,0.00659,species,Pseudoflavonifractor gallinarum
+DRR354917,2883295,0.02205,species,bacterium 210917-DFI.7.65
+DRR354917,2924040,0.13641,species,Parabacteroides faecalis
+DRR354917,2981769,0.09113,species,Waltera acetigignens
